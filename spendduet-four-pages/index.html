@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SpendDuet helps you plan spending, build savings goals, record expenses, and understand where your money goes.">
+  <meta name="theme-color" content="#f7f6fc">
+  <link rel="icon" type="image/svg+xml" href="./spendduet-icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+  <script src="./guides.js" defer></script>
+  <script src="./goals.js" defer></script>
+  <title>SpendDuet | Money with a plan</title>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#overview" aria-label="SpendDuet overview">
+        <img class="brand-logo" src="./spendduet-logo.svg" alt="SpendDuet">
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#goals">Goals</a>
+        <a href="#history">History</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button primary header-add" type="button" data-add>
+          <span class="icon plus" aria-hidden="true"></span> Add expense
+        </button>
+        <button class="info-button" type="button" data-guide="expense" aria-haspopup="dialog" aria-label="Help with adding expenses"><span aria-hidden="true">i</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell dashboard">
+    <p class="storage-message" id="storage-message" role="status"></p>
+
+
+    <section class="app-view" id="overview" aria-labelledby="overview-heading" tabindex="-1">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR MONEY, MORE INTENTIONAL</p>
+          <h1 id="overview-heading">Make room for what matters<span>.</span></h1>
+          <p class="view-subtitle">Know what’s left, make a plan, and keep the little purchases in view.</p>
+        </div>
+        <time class="date-chip" id="current-date"><span class="icon calendar" aria-hidden="true"></span><span id="date-label"></span></time>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="budget-card" id="budget-card" aria-labelledby="budget-heading">
+          <div class="budget-top">
+            <div class="feature-title">
+              <h2 id="budget-heading"><span class="icon wallet" aria-hidden="true"></span> Total budget</h2>
+              <button class="info-button" type="button" data-guide="budget" aria-haspopup="dialog" aria-label="Help with the total budget and remaining balance"><span aria-hidden="true">i</span></button>
+            </div>
+            <button class="button glass" id="edit-budget" type="button">Set budget</button>
+          </div>
+          <div class="budget-body">
+            <div class="balance">
+              <p class="balance-label">Remaining balance</p>
+              <p id="balance" class="balance-value">—</p>
+              <p id="budget-status" class="budget-status">Set a budget to see what’s left.</p>
+            </div>
+            <div class="budget-meter" id="budget-meter" role="img" aria-label="Budget usage pending">
+              <div class="meter-center" aria-hidden="true">
+                <strong id="percent-used">—</strong>
+                <span>used</span>
+              </div>
+            </div>
+          </div>
+          <div class="budget-footer">
+            <div><span class="key key-spent" aria-hidden="true"></span><span>Spent</span><strong id="budget-spent">$0.00</strong></div>
+            <div><span class="key key-limit" aria-hidden="true"></span><span>Budget</span><strong id="budget-limit">—</strong></div>
+          </div>
+        </section>
+
+        <section class="snapshot" aria-labelledby="snapshot-heading">
+          <h2 id="snapshot-heading">Spending snapshot</h2>
+          <div class="period-grid">
+            <article class="panel period-card">
+              <div class="period-icon lilac" aria-hidden="true"><span class="icon sun"></span></div>
+              <div><h3>Today</h3><strong id="daily-total">$0.00</strong><p id="day-range"></p></div>
+              <button class="info-button" type="button" data-guide="today" aria-haspopup="dialog" aria-label="Help with today's spending total"><span aria-hidden="true">i</span></button>
+            </article>
+            <article class="panel period-card">
+              <div class="period-icon mint" aria-hidden="true"><span class="icon calendar"></span></div>
+              <div><h3>This week</h3><strong id="weekly-total">$0.00</strong><p id="week-range"></p></div>
+              <button class="info-button" type="button" data-guide="week" aria-haspopup="dialog" aria-label="Help with this week's spending total"><span aria-hidden="true">i</span></button>
+            </article>
+            <article class="panel period-card">
+              <div class="period-icon peach" aria-hidden="true"><span class="icon bars"></span></div>
+              <div><h3>This month</h3><strong id="monthly-total">$0.00</strong><p id="month-range"></p></div>
+              <button class="info-button" type="button" data-guide="month" aria-haspopup="dialog" aria-label="Help with this month's spending total"><span aria-hidden="true">i</span></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel breakdown" aria-labelledby="breakdown-heading">
+          <div class="panel-heading">
+            <div class="feature-title">
+              <h2 id="breakdown-heading">By category</h2>
+              <button class="info-button" type="button" data-guide="category" aria-haspopup="dialog" aria-label="Help with spending by category"><span aria-hidden="true">i</span></button>
+            </div>
+            <span class="tag">This month</span>
+          </div>
+          <div class="category-strip" id="category-strip" aria-hidden="true"></div>
+          <ul class="category-list" id="category-list" aria-label="Monthly category totals"></ul>
+          <p class="breakdown-note" id="breakdown-note">Log an expense to see your breakdown.</p>
+        </section>
+      </div>
+      <div class="budget-notice">
+        <div class="budget-alert" id="budget-alert" role="alert" aria-atomic="true"></div>
+        <button class="info-button" type="button" data-guide="alert" aria-haspopup="dialog" aria-label="Help with the budget alert"><span aria-hidden="true">i</span></button>
+      </div>
+      <div class="goal-nudge">
+        <span class="nudge-icon" aria-hidden="true">✳</span>
+        <div><strong>Give your next big plan a head start.</strong><p>A little set aside now means more options later.</p></div>
+        <a class="button subtle" href="#goals">Plan a saving goal</a>
+      </div>
+    </section>
+
+    <section class="panel history savings" id="goals" aria-labelledby="goals-heading" tabindex="-1" hidden>
+      <div class="panel-heading">
+        <div class="feature-title">
+          <h1 id="goals-heading">Save for something you want</h1>
+          <button class="info-button" type="button" data-guide="goals" aria-haspopup="dialog" aria-label="Help with savings goals"><span aria-hidden="true">i</span></button>
+        </div>
+        <button id="new-goal" class="button primary" type="button">New goal</button>
+      </div>
+      <p class="eyebrow goal-eyebrow">MAKE FUTURE PLANS FEEL CLOSER</p>
+      <p class="view-subtitle">A movie night, new headphones, a weekend away, or a little backup. Give every saving a reason.</p>
+      <div class="goal-ribbon"><span aria-hidden="true">✳</span><div><strong>Small steps count.</strong> Your goal card turns the amount left into a clear daily and weekly pace.</div></div>
+      <div class="goal-ideas" aria-label="Quick goal ideas"><span>START WITH A PLAN LIKE</span><button type="button" data-goal-template="Movie night">Movie night</button><button type="button" data-goal-template="Rainy-day buffer">Rainy-day buffer</button><button type="button" data-goal-template="Weekend trip">Weekend trip</button></div>
+      <div class="goal-priority" id="goal-priority"></div>
+      <div class="goal-toolbar"><h2>Your goals</h2><span id="goal-count" class="tag"></span></div>
+      <p id="goals-empty">Your next good thing can start here. Create your first goal and choose a date that matters to you.</p>
+      <div id="goals-list" class="goal-grid"></div>
+    </section>
+
+    <section class="panel history" id="history" aria-labelledby="history-heading" tabindex="-1" hidden>
+      <div class="panel-heading">
+        <div class="feature-title">
+          <div><p class="eyebrow">EVERY LITTLE THING ADDS UP</p><h1 id="history-heading">Your money, in perspective</h1><p class="view-subtitle">A clear record helps you spot patterns without the guilt trip.</p></div>
+          <button class="info-button" type="button" data-guide="history" aria-haspopup="dialog" aria-label="Help with spending history"><span aria-hidden="true">i</span></button>
+        </div>
+        <div class="history-actions">
+          <button class="button outline" id="export" type="button" disabled>
+            <span class="icon download" aria-hidden="true"></span> Export CSV
+          </button>
+          <button class="info-button" type="button" data-guide="export" aria-haspopup="dialog" aria-label="Help with CSV export"><span aria-hidden="true">i</span></button>
+        </div>
+      </div>
+      <div class="history-insights">
+        <article class="history-insight-card"><span class="insight-kicker">THIS MONTH</span><strong id="history-month-total">—</strong><p>Your spending so far</p></article>
+        <article class="history-insight-card"><span class="insight-kicker">MOST SPENT ON</span><strong id="history-top-category">—</strong><p id="history-top-detail">Your leading category</p></article>
+        <article class="history-insight-card"><span class="insight-kicker">WEEKLY RHYTHM</span><button class="info-button" type="button" data-guide="weekly-change" aria-haspopup="dialog" aria-label="Help with the week-to-week comparison"><span aria-hidden="true">i</span></button><strong id="weekly-change">—</strong><p id="weekly-detail">Compared with the same days last week</p></article>
+        <article class="history-insight-card insight-reflection"><span class="insight-kicker">A QUICK CHECK-IN</span><strong id="history-reflection">You’re building your money picture.</strong><p id="history-reflection-detail">Every entry helps your next decision.</p></article>
+      </div>
+      <p class="insights-note">A week-to-week change is just a snapshot, not a score. Different plans make different weeks.</p>
+      <div class="history-ledger panel">
+      <div class="filters">
+        <div class="filter-search">
+          <label class="search-field">
+            <span class="sr-only">Search expenses</span>
+            <span class="icon search" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="Search expenses">
+          </label>
+          <button class="info-button" type="button" data-guide="filters" aria-haspopup="dialog" aria-label="Help with search and filters"><span aria-hidden="true">i</span></button>
+        </div>
+        <label>
+          <span class="sr-only">Filter by category</span>
+          <select id="category-filter"><option value="">All categories</option></select>
+        </label>
+        <label>
+          <span class="sr-only">Filter by date</span>
+          <select id="date-filter">
+            <option value="">Any date</option>
+            <option value="today">Today</option>
+            <option value="week">This week</option>
+            <option value="month">This month</option>
+          </select>
+        </label>
+      </div>
+      <div id="history-count" class="sr-only" role="status"></div>
+      <div class="history-list" id="history-list"></div>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-mark" aria-hidden="true"><span class="icon receipt"></span></span>
+        <p id="empty-title">No expenses yet</p>
+        <button class="button subtle" id="empty-action" type="button">Log your first expense</button>
+      </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span class="icon lock" aria-hidden="true"></span><span id="storage-label">Saved in this browser</span>
+      <button class="info-button" type="button" data-guide="storage" aria-haspopup="dialog" aria-label="Help with local data storage"><span aria-hidden="true">i</span></button>
+    </footer>
+  </main>
+
+  <dialog class="dialog" id="budget-dialog" aria-labelledby="budget-dialog-heading">
+    <form id="budget-form">
+      <div class="dialog-heading">
+        <h2 id="budget-dialog-heading">Set total budget</h2>
+        <button class="icon-button" type="button" data-close aria-label="Close budget form"><span class="icon cross" aria-hidden="true"></span></button>
+      </div>
+      <p class="form-intro">This budget covers all recorded expenses.</p>
+      <label class="field">
+        <span class="field-label">Budget amount</span>
+        <input id="budget-amount" name="amount" inputmode="decimal" placeholder="0.00" aria-describedby="budget-error" required autofocus>
+      </label>
+      <div class="field">
+        <div class="feature-title">
+          <label class="field-label" for="currency">Currency</label>
+          <button class="info-button" type="button" data-guide="currency" aria-haspopup="dialog" aria-label="Help with currency settings"><span aria-hidden="true">i</span></button>
+        </div>
+        <select id="currency" name="currency" aria-describedby="currency-help"></select>
+        <small id="currency-help">Display currency for all amounts. Set this before entering expenses in that currency.</small>
+      </div>
+      <p class="form-error" id="budget-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button outline" type="button" data-close>Cancel</button>
+        <button class="button primary" type="submit">Save budget</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="expense-dialog" aria-labelledby="expense-dialog-heading">
+    <form id="expense-form">
+      <div class="dialog-heading">
+        <div class="feature-title">
+          <h2 id="expense-dialog-heading">Add expense</h2>
+          <button class="info-button" type="button" data-guide="expense" aria-haspopup="dialog" aria-label="Help with the expense form"><span aria-hidden="true">i</span></button>
+        </div>
+        <button class="icon-button" type="button" data-close aria-label="Close expense form"><span class="icon cross" aria-hidden="true"></span></button>
+      </div>
+      <div class="expense-fields">
+        <label class="field">
+          <span class="field-label">Amount <small id="expense-currency"></small></span>
+          <input id="expense-amount" name="amount" inputmode="decimal" placeholder="0.00" aria-describedby="expense-error" required autofocus>
+        </label>
+        <label class="field">
+          <span class="field-label">Date</span>
+          <input id="expense-date" name="date" type="date" min="1900-01-01" aria-describedby="expense-error" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Category</span>
+          <select id="expense-category" name="category" required></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Label <small>optional</small></span>
+          <input id="expense-note" name="note" type="text" maxlength="80" placeholder="e.g. Iced matcha">
+        </label>
+      </div>
+      <p class="form-error" id="expense-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button outline" type="button" data-close>Cancel</button>
+        <button class="button primary" id="save-expense" type="submit">Save expense</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-heading">
+    <form id="delete-form">
+      <div class="dialog-heading">
+        <h2 id="delete-heading">Delete expense?</h2>
+        <button class="icon-button" type="button" data-close aria-label="Close delete confirmation"><span class="icon cross" aria-hidden="true"></span></button>
+      </div>
+      <p class="form-intro" id="delete-description"></p>
+      <div class="dialog-actions">
+        <button class="button outline" type="button" data-close autofocus>Cancel</button>
+        <button class="button danger" type="submit">Delete expense</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="goal-dialog" aria-labelledby="goal-title">
+    <form id="goal-form">
+      <div class="dialog-heading">
+        <h2 id="goal-title">New savings goal</h2>
+        <button class="icon-button" type="button" data-close aria-label="Close savings form"><span class="icon cross" aria-hidden="true"></span></button>
+      </div>
+      <p id="goal-intro" class="form-intro"></p>
+      <div id="goal-details">
+        <label class="field"><span class="field-label">Goal name</span><input id="goal-name" maxlength="80" placeholder="e.g. Movie night" required></label>
+        <label class="field"><span class="field-label">Target date</span><input type="date" id="goal-date" min="1900-01-01" max="9999-12-31" required></label>
+      </div>
+      <label class="field"><span class="field-label" id="goal-amount-label">Target amount</span><input id="goal-amount" inputmode="decimal" required></label>
+      <div class="goal-pace-suggestion" id="goal-pace-suggestion" hidden><p id="goal-pace-copy"></p><button class="button outline" id="use-daily-pace" type="button">Use daily pace</button></div>
+      <label class="field" id="goal-saved-field"><span class="field-label">Already saved</span><input id="goal-saved" inputmode="decimal" placeholder="0"></label>
+      <p class="form-error" id="goal-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button outline" id="delete-goal" type="button" hidden>Delete goal</button>
+        <button class="button outline" type="button" data-close>Cancel</button>
+        <button class="button primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog guide-dialog" id="feature-guide" aria-labelledby="guide-heading">
+    <div class="dialog-heading">
+      <h2 id="guide-heading" tabindex="-1"></h2>
+      <button class="icon-button" type="button" data-close aria-label="Close feature guide"><span class="icon cross" aria-hidden="true"></span></button>
+    </div>
+    <div class="guide-sections">
+      <div><h3>What it does</h3><p id="guide-what"></p></div>
+      <div><h3>When it helps</h3><p id="guide-when"></p></div>
+      <div><h3>How to use it</h3><p id="guide-how"></p></div>
+      <div class="guide-example" id="guide-example" hidden><h3>Example</h3><p id="guide-example-text"></p></div>
+    </div>
+    <div class="dialog-actions">
+      <button class="button primary" type="button" data-close>Got it</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-atomic="true"></div>
+</body>
+</html>
